@@ -4,24 +4,22 @@ Hướng dẫn này ghi lại quá trình triển khai phòng lab Ubuntu Server 
 
 ## Phân bổ
 
-| Máy | Thành phần |
-|---|---|
-| `monitor-01` | InfluxDB OSS 2, Grafana OSS, Telegraf |
-| `target-01` đến `target-03` | Telegraf |
+| Máy                             | Thành phần                            |
+| ------------------------------- | ------------------------------------- |
+| monitor-01                      | InfluxDB OSS 2, Grafana OSS, Telegraf |
+| target-01, target-02, target-03 | Telegraf                              |
 
 ## Cài đặt InfluxDB trên monitor-01
 
-Đã cài đặt gói `influxdb2`, khởi động dịch vụ `influxdb` và khởi tạo hệ thống thông qua địa chỉ `http://<IP-monitor>:8086`.
+Cấp địa chỉ IP bằng lệnh: sudo dhclient <tên card mạng>
+
+Đã cài đặt gói influxdb2, khởi động dịch vụ influxdb và khởi tạo hệ thống thông qua địa chỉ http://192.168.56.101:8086.
 
 Các giá trị dự kiến, cần đối chiếu với giao diện thực tế:
 
-- Organization: `lab`
-- Bucket: `system_metrics`
+- Organization: lab
+- Bucket: system_metrics
 - Telegraf token: Token tùy chỉnh chỉ có quyền ghi (Write) trên bucket.
-
-Không ghi token thật vào tài liệu, ảnh chụp màn hình, tệp cấu hình mẫu hoặc Git.
-
-Token Operator đã bị lộ trong ảnh chụp màn hình thiết lập cần được thu hồi. Hãy sử dụng token mới với phạm vi quyền hạn được giới hạn phù hợp.
 
 ## Cấu hình Telegraf
 
@@ -78,11 +76,3 @@ from(bucket: "system_metrics")
   |> range(start: -15m)
   |> filter(fn: (r) => r._measurement == "cpu")
 ```
-
-## Các công việc còn lại
-
-- [ ] Khắc phục lỗi `401`, xác nhận dữ liệu metric được gửi thành công vào bucket.
-- [ ] Cài đặt Telegraf trên ba máy target và kiểm tra metric theo từng hostname.
-- [ ] Cài đặt Grafana và nhấn Save & Test để kiểm tra nguồn dữ liệu.
-- [ ] Tạo dashboard theo dõi CPU, RAM, ổ đĩa (Disk) và mạng (Network).
-- [ ] Ghi lại phiên bản phần mềm, địa chỉ IP thực tế và bổ sung ảnh minh chứng đã che thông tin bí mật.
