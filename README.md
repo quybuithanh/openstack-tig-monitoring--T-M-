@@ -18,17 +18,10 @@ Máy Windows (host)
 
 | Hostname   | Vai trò                                   | IP Host-only   | Trạng thái       |
 | ---------- | ----------------------------------------- | -------------- | ---------------- |
-| monitor-01 | Máy giám sát, InfluxDB, Grafana, Telegraf | 192.168.56.101 |                  |
+| monitor-01 | Máy giám sát, InfluxDB, Grafana, Telegraf | 192.168.56.110 |                  |
 | target-01  | Máy mục tiêu, Telegraf                    | 192.168.56.106 | Đã kiểm tra ping |
 | target-02  | Máy mục tiêu, Telegraf                    | 192.168.56.107 | Đã kiểm tra ping |
 | target-03  | Máy mục tiêu, Telegraf                    | 192.168.56.108 | Đã kiểm tra ping |
-
-## Phiên bản
-
-- Ubuntu Server: 24.04 LTS (cần xác nhận trên từng VM).
-- InfluxDB OSS: 2.x.
-- Telegraf: 1.x.
-- Grafana OSS: stable từ kho chính thức.
 
 ## Bắt đầu
 

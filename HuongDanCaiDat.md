@@ -49,8 +49,8 @@ ping -c 4 192.168.56.105`
 6. Kết nối target đến InfluxDB
 
    ```
-   ping -c 3 192.168.56.101
-   curl http://192.168.56.101:8086/health
+   ping -c 3 <IP-Host-only-monitor-01>
+   curl http://<IP-Host-only-monitor-01>:8086/health
    ```
 
    ```
